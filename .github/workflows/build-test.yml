@@ -5,6 +5,7 @@ on:
     branch: ["dev","ci-net5"]
   pull_request:
     branch: ["dev","master"]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -12,7 +13,7 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
       
     - name: Setup .NET
       uses: actions/setup-dotnet@v1
@@ -31,7 +32,7 @@ jobs:
       run: dotnet test src/
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v2
+      uses: actions/upload-artifact@v4
       with:
         name: Canary-Artifact
         path: AutumnBox-Canary # or path/to/artifact
